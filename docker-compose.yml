@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mariadb:11.8
+    container_name: obcrm-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: onlinebanocrm
+      MARIADB_USER: obcrm
+      MARIADB_PASSWORD: obcrm_dev_pass
+      MARIADB_ROOT_PASSWORD: root_dev_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - obcrm_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+volumes:
+  obcrm_db:

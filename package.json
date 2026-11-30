@@ -1,0 +1,23 @@
+{
+  "name": "onlinebanocrm",
+  "private": true,
+  "version": "2.0.0",
+  "description": "OnlineBanoCRM — multi-tenant Leads CRM (production implementation of plan v2.0)",
+  "workspaces": ["shared", "api", "web"],
+  "scripts": {
+    "build": "npm run build -w shared && npm run build -w api && npm run build -w web",
+    "build:shared": "npm run build -w shared",
+    "build:api": "npm run build -w api",
+    "build:web": "npm run build -w web",
+    "migrate": "npm run migrate -w api",
+    "seed": "npm run seed -w api",
+    "start": "npm run start -w api",
+    "local:setup": "node scripts/local-setup.mjs",
+    "local": "node scripts/local-setup.mjs && npm start",
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "test": "npm run test -w api",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w api && npm run typecheck -w web"
+  },
+  "engines": { "node": ">=20" }
+}
